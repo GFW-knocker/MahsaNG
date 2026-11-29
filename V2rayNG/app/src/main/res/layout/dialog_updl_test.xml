@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Test UP/DL of current configs" (MainActivity.show_updl_test_dialog): Cancel / Test are the
+     dialog's own buttons. The title and the error line stay put; when the dialog is short of
+     room, the fields between them scroll. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/updl_dialog_title"
+        android:textAlignment="viewStart"
+        android:textColor="@color/colorText"
+        android:textSize="18sp" />
+
+    <!-- 0dp + weight: as tall as its content when that fits, else the room left after the
+         title and the error line, and it scrolls -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:fadeScrollbars="false"
+        android:overScrollMode="ifContentScrolls">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:labelFor="@+id/edit_updl_size"
+                    android:text="@string/updl_size_kb"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/colorText"
+                    android:textSize="15sp" />
+
+                <!-- 5 digits so any number can be typed; over 500 shows the error and
+                     disables Test -->
+                <com.v2ray.ang.util.SafeAppCompatEditText
+                    android:id="@+id/edit_updl_size"
+                    android:layout_width="88dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_dialog_round"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:hint="100"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="5"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/pref_text_primary"
+                    android:textColorHint="@color/text_hint"
+                    android:textDirection="ltr"
+                    android:textSize="14sp"
+                    tools:ignore="HardcodedText" />
+            </LinearLayout>
+
+            <!-- a fixed height: a wrap_content View takes all the height it is offered -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:background="@drawable/divider_dialog_row" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+
+                <CheckBox
+                    android:id="@+id/check_updl_upload"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:text="@string/updl_upload"
+                    android:textColor="@color/colorText"
+                    android:textSize="15sp" />
+
+                <CheckBox
+                    android:id="@+id/check_updl_download"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:text="@string/updl_download"
+                    android:textColor="@color/colorText"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- why Test is disabled; hidden while it is enabled. Outside the ScrollView, so it is
+         never scrolled out of sight -->
+    <TextView
+        android:id="@+id/text_updl_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAlignment="viewStart"
+        android:textColor="@color/ping_failed"
+        android:textSize="12sp"
+        android:visibility="gone"
+        tools:text="@string/updl_error_direction"
+        tools:visibility="visible" />
+</LinearLayout>

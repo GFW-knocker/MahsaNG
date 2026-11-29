@@ -356,7 +356,7 @@
         <Button
             android:id="@+id/btn_copy_selected"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="42dp"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="12dp"
@@ -367,6 +367,7 @@
             android:text="@string/select_proxies_to_copy"
             android:textAllCaps="false"
             android:textColor="@color/primary_button_text"
-            android:textSize="15sp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

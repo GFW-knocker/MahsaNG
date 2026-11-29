@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/colorText"
+            android:textSize="18sp"
+            tools:text="@string/sub_edit_title_edit" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/sub_edit_name"
+            android:textColor="@color/color_secondary"
+            android:textSize="13sp" />
+
+        <FrameLayout
+            android:id="@+id/boxName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_dns_log_strip"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.SafeAppCompatEditText
+                android:id="@+id/et_remarks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:nextFocusDown="@id/chk_enable"
+                android:paddingHorizontal="4dp"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                tools:ignore="LabelFor">
+
+                <requestFocus />
+            </com.v2ray.ang.util.SafeAppCompatEditText>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/rowAutoUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp"
+            android:focusable="false"
+            android:clickable="false"
+            android:paddingVertical="6dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/sub_setting_auto_update"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/chk_enable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/sub_edit_url_optional"
+            android:textColor="@color/color_secondary"
+            android:textSize="13sp" />
+
+        <FrameLayout
+            android:id="@+id/boxUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_dns_log_strip"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.SafeAppCompatEditText
+                android:id="@+id/et_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:fontFamily="monospace"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:layoutDirection="ltr"
+                android:maxLines="6"
+                android:minLines="3"
+                android:paddingHorizontal="4dp"
+                android:scrollbars="vertical"
+                android:textColor="@color/text_primary"
+                android:textDirection="ltr"
+                android:textSize="13sp"
+                tools:ignore="LabelFor" />
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

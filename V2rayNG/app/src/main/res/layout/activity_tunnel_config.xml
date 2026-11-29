@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="48dp">
+        android:paddingBottom="16dp">
 
         <TextView
             android:id="@+id/textView_info7"
@@ -161,19 +161,20 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp">
 
             <Button
                 android:id="@+id/EMS_button1"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="42dp"
                 android:background="@drawable/bg_card_button_ripple"
                 android:stateListAnimator="@null"
                 android:text="@string/ems_button_get_config"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
-                android:textSize="15sp" />
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <ProgressBar
                 android:id="@+id/ems_progress"

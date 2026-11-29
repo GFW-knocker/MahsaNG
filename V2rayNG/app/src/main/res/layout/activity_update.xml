@@ -141,7 +141,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            tools:text="MahsaNG v18 1405-7-3"
+                            tools:text="MahsaNG v19 1405-9-7"
                             android:textColor="@color/colorText"
                             android:textSize="14sp" />
 
@@ -162,9 +162,10 @@
                         android:id="@+id/button"
                         style="@style/CustomIconButton"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="42dp"
                         android:background="@drawable/bg_card_button_ripple"
                         android:gravity="center"
+                        android:paddingVertical="0dp"
                         android:orientation="horizontal">
 
                         <ImageView
@@ -182,7 +183,8 @@
                             android:text="@string/action_update"
                             android:textAllCaps="false"
                             android:textColor="@color/colorWhiteFull"
-                            android:textSize="14sp" />
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -248,6 +250,12 @@
 
                     <include layout="@layout/row_detail_divider"
                         android:id="@+id/row_last_update" />
+
+                    <include layout="@layout/row_detail_divider"
+                        android:id="@+id/row_warp_key" />
+
+                    <include layout="@layout/row_detail_divider"
+                        android:id="@+id/row_masque_key" />
 
                 </LinearLayout>
 

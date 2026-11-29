@@ -195,6 +195,20 @@
                 android:inputType="textUri"
                 android:hint="leave empty for default" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="2dp"
+                android:textStyle="bold"
+                android:text="@string/psiphon_tls_profile" />
+
+            <!-- entries are set in code: shown as "iOS-11.1 (tls1.2)", saved as the bare name -->
+            <Spinner
+                android:id="@+id/sp_psi_tls_profile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" />
+
             <TableLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">

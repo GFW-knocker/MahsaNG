@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one thing the UP/DL scan's question (IpConfigScannerActivity.showTestOffer) adds to a
+     plain AlertDialog, under its message: also test the IPs that are not green. 20dp plus the
+     box's own inset is about the dialog's 24dp, so the box lines up with the message. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="8dp">
+
+    <CheckBox
+        android:id="@+id/check_test_others"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:textAlignment="viewStart"
+        android:textColor="@color/colorText"
+        android:textSize="15sp"
+        tools:text="Test the 30 non-green IPs too" />
+</FrameLayout>

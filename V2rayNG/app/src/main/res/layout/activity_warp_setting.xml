@@ -42,7 +42,7 @@
                 <LinearLayout
                     android:id="@+id/btnCreateNewWarp"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="42dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_theme"
@@ -72,7 +72,7 @@
                 <LinearLayout
                     android:id="@+id/btnWarpClear"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="42dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_theme"
                     android:clickable="true"
@@ -102,7 +102,7 @@
             <LinearLayout
                 android:id="@+id/btnWarpImport"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="42dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_button_accent"
                 android:clickable="true"
@@ -671,12 +671,13 @@
         <Button
             android:id="@+id/btnWarpSave"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="42dp"
             android:background="@drawable/bg_card_button_ripple"
             android:text="@string/warp_save_internal"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="15sp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </FrameLayout>
 
 </LinearLayout>
