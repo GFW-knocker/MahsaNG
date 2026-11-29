@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="24dp"
+    tools:context=".feature.backup.ConfigBackupActivity"
+    tools:ignore="NestedWeights">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/config_backup_screen_title"
+            android:textColor="@color/colorText"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionLabel"
+            android:layout_marginStart="4dp"
+            android:text="@string/config_backup_saved_label" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingVertical="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="@string/config_backup_saved_own"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="@string/config_backup_saved_excluded"
+                android:textColor="@color/color_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/config_backup_file_manager_note"
+            android:textColor="@color/color_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_marginBottom="0dp"
+                android:text="@string/config_backup_password_label" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="@string/config_backup_optional"
+                android:textColor="@color/color_footer_toolbox"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/box_backup_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dns_log_strip"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.SafeAppCompatEditText
+                android:id="@+id/et_backup_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="@string/config_backup_password_placeholder"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:nextFocusLeft="@+id/et_backup_password"
+                android:nextFocusRight="@+id/button_config_restore"
+                android:nextFocusUp="@+id/et_backup_password"
+                android:nextFocusDown="@+id/et_backup_password"
+                android:paddingHorizontal="4dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="14sp"
+                tools:ignore="LabelFor" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:alpha="0.3"
+        android:background="@color/color_secondary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.42"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingTop="34dp">
+
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="@string/config_backup_tv_hint"
+            android:textColor="@color/color_secondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/button_config_restore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button_theme"
+            android:minHeight="52dp"
+            android:nextFocusLeft="@+id/et_backup_password"
+            android:nextFocusRight="@+id/button_config_restore"
+            android:nextFocusUp="@+id/button_config_restore"
+            android:nextFocusDown="@+id/button_config_backup"
+            android:text="@string/config_backup_button_restore"
+            android:textAllCaps="false"
+            android:layout_marginBottom="10dp"
+            android:textColor="@color/colorText"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/button_config_backup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_button_ripple_tv"
+            android:minHeight="56dp"
+            android:nextFocusLeft="@+id/et_backup_password"
+            android:nextFocusRight="@+id/button_config_backup"
+            android:nextFocusUp="@+id/button_config_restore"
+            android:nextFocusDown="@+id/button_config_backup"
+            android:stateListAnimator="@null"
+            android:text="@string/config_backup_button_backup"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhiteFull"
+            android:textSize="15sp"
+            android:textStyle="bold">
+
+            <requestFocus />
+        </Button>
+    </LinearLayout>
+</LinearLayout>

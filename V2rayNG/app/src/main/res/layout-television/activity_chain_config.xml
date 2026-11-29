@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="24dp"
+    tools:context=".feature.chain.ChainConfigActivity"
+    tools:ignore="NestedWeights">
+
+    <FrameLayout
+        android:id="@+id/chain_snackbar_host"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_chain_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/menu_item_chain_two_config"
+            android:textColor="@color/colorText"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_chain_label1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/color_secondary"
+                android:textSize="12sp"
+                android:text="@string/chain_entry_label" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/bg_dns_log_strip"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.InnerScrollEditText
+                android:id="@+id/et_chain_config1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:fontFamily="monospace"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:layoutDirection="ltr"
+                android:maxLines="2"
+                android:minLines="2"
+                android:nextFocusLeft="@+id/et_chain_config1"
+                android:nextFocusRight="@+id/btn_chain_clear_all"
+                android:nextFocusUp="@+id/et_chain_config1"
+                android:nextFocusDown="@+id/btn_chain_paste1"
+                android:scrollbars="vertical"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textDirection="ltr"
+                android:textSize="13sp"
+                tools:ignore="LabelFor" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_chain_status1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1.5"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/chain_waiting_for_link"
+                android:textColor="@color/color_secondary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_chain_paste1"
+                style="@style/Button.Default"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_theme"
+                android:minWidth="0dp"
+                android:nextFocusLeft="@+id/btn_chain_paste1"
+                android:nextFocusRight="@+id/btn_chain_list1"
+                android:nextFocusUp="@+id/et_chain_config1"
+                android:nextFocusDown="@+id/et_chain_config2"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="0dp"
+                android:text="@string/routing_action_paste"
+                android:textColor="@color/colorText"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_chain_list1"
+                style="@style/Button.Default"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_telegram"
+                android:drawablePadding="6dp"
+                android:minWidth="0dp"
+                android:nextFocusLeft="@+id/btn_chain_paste1"
+                android:nextFocusRight="@+id/btn_chain_clear_result"
+                android:nextFocusUp="@+id/et_chain_config1"
+                android:nextFocusDown="@+id/et_chain_config2"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="0dp"
+                android:text="@string/config_picker_from_list"
+                android:textColor="@color/colorAccent"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/ic_pref_list_small" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_chain"
+                app:tint="@color/color_secondary" />
+
+            <TextView
+                android:id="@+id/tv_chain_label2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/color_secondary"
+                android:textSize="12sp"
+                android:text="@string/chain_exit_label" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/bg_dns_log_strip"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.InnerScrollEditText
+                android:id="@+id/et_chain_config2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:fontFamily="monospace"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:layoutDirection="ltr"
+                android:maxLines="2"
+                android:minLines="2"
+                android:nextFocusLeft="@+id/et_chain_config2"
+                android:nextFocusRight="@+id/btn_chain_clear_result"
+                android:nextFocusUp="@+id/btn_chain_paste1"
+                android:nextFocusDown="@+id/btn_chain_paste2"
+                android:scrollbars="vertical"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textDirection="ltr"
+                android:textSize="13sp"
+                tools:ignore="LabelFor" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_chain_status2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1.5"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/chain_waiting_for_link"
+                android:textColor="@color/color_secondary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_chain_paste2"
+                style="@style/Button.Default"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_theme"
+                android:minWidth="0dp"
+                android:nextFocusLeft="@+id/btn_chain_paste2"
+                android:nextFocusRight="@+id/btn_chain_list2"
+                android:nextFocusUp="@+id/et_chain_config2"
+                android:nextFocusDown="@+id/et_chain_result"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="0dp"
+                android:text="@string/routing_action_paste"
+                android:textColor="@color/colorText"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_chain_list2"
+                style="@style/Button.Default"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_telegram"
+                android:drawablePadding="6dp"
+                android:minWidth="0dp"
+                android:nextFocusLeft="@+id/btn_chain_paste2"
+                android:nextFocusRight="@+id/btn_chain_clear_result"
+                android:nextFocusUp="@+id/et_chain_config2"
+                android:nextFocusDown="@+id/et_chain_result"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="0dp"
+                android:text="@string/config_picker_from_list"
+                android:textColor="@color/colorAccent"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_pref_list_small" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_chain_result_label"
+            style="@style/SectionLabel"
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="0dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAllCaps="false"
+            android:text="@string/chain_result_label" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/bg_dns_log_strip"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:padding="10dp">
+
+            <com.v2ray.ang.util.InnerScrollEditText
+                android:id="@+id/et_chain_result"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:fontFamily="monospace"
+                android:gravity="top|start"
+                android:hint="@string/chain_result_placeholder"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:layoutDirection="ltr"
+                android:nextFocusLeft="@+id/et_chain_result"
+                android:nextFocusRight="@+id/btn_chain_generate"
+                android:nextFocusUp="@+id/btn_chain_paste2"
+                android:nextFocusDown="@+id/et_chain_result"
+                android:scrollbars="vertical"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textDirection="ltr"
+                android:textSize="12sp"
+                tools:ignore="LabelFor" />
+        </FrameLayout>
+    </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:alpha="0.3"
+        android:background="@color/color_secondary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.42"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingTop="34dp">
+
+        <Button
+            android:id="@+id/btn_chain_clear_all"
+            android:textAllCaps="false"
+            android:textColor="@color/colorBlackText"
+            android:layout_width="match_parent"
+            android:textSize="15sp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_button_accent"
+            android:minHeight="52dp"
+            android:nextFocusLeft="@+id/et_chain_config1"
+            android:nextFocusRight="@+id/btn_chain_clear_all"
+            android:nextFocusUp="@+id/btn_chain_clear_all"
+            android:nextFocusDown="@+id/btn_chain_clear_result"
+            android:text="@string/chain_clear_all_fields" />
+
+        <Button
+            android:id="@+id/btn_chain_clear_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textSize="15sp"
+            android:background="@drawable/bg_button_theme"
+            android:minHeight="52dp"
+            android:nextFocusLeft="@+id/et_chain_config2"
+            android:nextFocusRight="@+id/btn_chain_clear_result"
+            android:nextFocusUp="@+id/btn_chain_clear_all"
+            android:nextFocusDown="@+id/btn_chain_copy"
+            android:text="@string/chain_clear_result"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/btn_chain_copy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:background="@drawable/bg_button_theme"
+            android:minHeight="52dp"
+            android:nextFocusLeft="@+id/et_chain_result"
+            android:nextFocusRight="@+id/btn_chain_copy"
+            android:nextFocusUp="@+id/btn_chain_clear_result"
+            android:nextFocusDown="@+id/btn_chain_copy_link"
+            android:text="@string/chain_copy_result" />
+
+        <!-- the two links as one mahsa-chain:// link: copied, or shown as a QR code to scan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_chain_copy_link"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_button_theme"
+                android:minHeight="52dp"
+                android:nextFocusLeft="@+id/et_chain_result"
+                android:nextFocusRight="@+id/btn_chain_qr"
+                android:nextFocusUp="@+id/btn_chain_copy"
+                android:nextFocusDown="@+id/btn_chain_generate"
+                android:text="@string/chain_copy_link"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btn_chain_link_qr"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_button_theme"
+                android:minHeight="52dp"
+                android:nextFocusLeft="@+id/btn_chain_copy_link"
+                android:nextFocusRight="@+id/btn_chain_qr"
+                android:nextFocusUp="@+id/btn_chain_copy"
+                android:nextFocusDown="@+id/btn_chain_generate"
+                android:text="@string/chain_show_qr"
+                android:textAllCaps="false"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:layoutDirection="ltr"
+            android:text="@string/chain_tv_hint"
+            android:textAlignment="center"
+            android:textColor="@color/color_secondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_chain_generate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_button_ripple_tv"
+            android:minHeight="56dp"
+            android:nextFocusLeft="@+id/et_chain_result"
+            android:nextFocusRight="@+id/btn_chain_generate"
+            android:nextFocusUp="@+id/btn_chain_copy_link"
+            android:nextFocusDown="@+id/btn_chain_add"
+            android:stateListAnimator="@null"
+            android:text="@string/chain_generate"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhiteFull"
+            android:textSize="15sp"
+            android:textStyle="bold">
+
+            <requestFocus />
+        </Button>
+
+        <Button
+            android:id="@+id/btn_chain_add"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_button_gray_tv"
+            android:minHeight="56dp"
+            android:nextFocusLeft="@+id/et_chain_result"
+            android:nextFocusRight="@+id/btn_chain_add"
+            android:nextFocusUp="@+id/btn_chain_generate"
+            android:nextFocusDown="@+id/btn_chain_add"
+            android:stateListAnimator="@null"
+            android:text="@string/chain_add_to_list"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="15sp" />
+    </LinearLayout>
+</LinearLayout>

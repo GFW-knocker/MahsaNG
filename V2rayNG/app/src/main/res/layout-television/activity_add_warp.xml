@@ -1000,7 +1000,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="7dp"
-                android:background="@drawable/bg_card_button_ripple"
+                android:background="@drawable/bg_card_button_ripple_tv"
                 android:nextFocusLeft="@+id/edt_warp_remark2"
                 android:nextFocusRight="@+id/button_warp_add_this_config2"
                 android:nextFocusUp="@+id/button_warp_export_to_clip2"

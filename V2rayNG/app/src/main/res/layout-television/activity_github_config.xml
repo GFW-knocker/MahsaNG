@@ -177,7 +177,7 @@
                         android:layout_height="56dp"
                         android:layout_gravity="bottom"
                         android:layout_marginHorizontal="100dp"
-                        android:background="@drawable/bg_card_button_ripple"
+                        android:background="@drawable/bg_card_button_ripple_tv"
                         android:stateListAnimator="@null"
                         android:text="@string/get_config"
                         android:textAllCaps="false"

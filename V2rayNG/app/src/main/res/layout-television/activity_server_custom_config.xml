@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="20dp"
+    tools:context=".feature.serverCustom.ServerCustomConfigActivity"
+    tools:ignore="NestedWeights">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/custom_config_title_edit"
+        android:textColor="@color/colorText"
+        android:textSize="26sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/snackbar_host"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="20dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/custom_config_name" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/bg_dns_log_strip"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="10dp">
+
+                <com.v2ray.ang.util.SafeAppCompatEditText
+                    android:id="@+id/et_remarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:nextFocusLeft="@id/et_remarks"
+                    android:nextFocusRight="@+id/btnSave"
+                    android:nextFocusUp="@id/et_remarks"
+                    android:nextFocusDown="@+id/editor"
+                    android:paddingHorizontal="4dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    tools:ignore="LabelFor" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SectionLabel"
+                    android:layout_marginBottom="0dp"
+                    android:text="@string/custom_config_content" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/custom_config_inbound_hint"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/bg_dns_log_strip"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="10dp">
+
+                <com.blacksquircle.ui.editorkit.widget.TextProcessor
+                    android:id="@+id/editor"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:fontFamily="monospace"
+                    android:gravity="top|start"
+                    android:layoutDirection="ltr"
+                    android:nextFocusLeft="@id/editor"
+                    android:nextFocusRight="@id/btnSave"
+                    android:nextFocusUp="@id/et_remarks"
+                    android:nextFocusDown="@id/editor"
+                    android:paddingHorizontal="4dp"
+                    android:textDirection="ltr"
+                    android:textSize="13sp" />
+            </FrameLayout>
+        </LinearLayout>
+        </FrameLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="20dp"
+            android:alpha="0.3"
+            android:background="@color/color_secondary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.43"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnDelete"
+                style="@style/Button"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_button_theme"
+                android:nextFocusLeft="@id/editor"
+                android:nextFocusRight="@id/btnDelete"
+                android:nextFocusUp="@id/btnDelete"
+                android:nextFocusDown="@id/btnSave"
+                android:text="@string/custom_config_delete"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:text="@string/custom_config_tv_hint"
+                android:textAlignment="center"
+                android:textColor="@color/color_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSave"
+                style="@style/Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_card_button_ripple_tv"
+                android:nextFocusLeft="@id/editor"
+                android:nextFocusRight="@id/btnSave"
+                android:nextFocusUp="@id/btnDelete"
+                android:nextFocusDown="@id/btnSave"
+                android:text="@string/custom_config_save"
+                android:textColor="@color/colorWhiteFull"
+                android:textSize="15sp"
+                android:textStyle="bold">
+
+                <requestFocus />
+            </Button>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

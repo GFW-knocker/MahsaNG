@@ -1008,7 +1008,7 @@ android:orientation="vertical">
     android:textSize="15sp" />
 
 <Button
-    android:background="@drawable/bg_card_button_ripple"
+    android:background="@drawable/bg_card_button_ripple_tv"
     android:id="@+id/button_masque_add_this_config"
     android:layout_height="56dp"
     android:layout_marginTop="8dp"

@@ -161,7 +161,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
-                android:background="@drawable/bg_card_button_ripple"
+                android:background="@drawable/bg_card_button_ripple_tv"
                 android:clickable="true"
                 android:clipChildren="false"
                 android:clipToPadding="false"

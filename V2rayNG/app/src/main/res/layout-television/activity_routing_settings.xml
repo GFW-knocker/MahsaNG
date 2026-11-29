@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="20dp"
+    tools:context=".feature.routing.RoutingSettingsActivity"
+    tools:ignore="NestedWeights">
+
+    <FrameLayout
+        android:id="@+id/snackbarContainer"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/title_pref_routing_custom"
+                android:textColor="@color/colorText"
+                android:textSize="24sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/chipProxy"
+                    style="@style/Button.Default"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_rule_chip_tv"
+                    android:nextFocusLeft="@id/chipProxy"
+                    android:nextFocusUp="@id/chipProxy"
+                    android:nextFocusDown="@+id/et_routing_content"
+                    android:paddingHorizontal="30dp"
+                    android:textSize="14sp"
+                    tools:text="Proxy · 12" >
+                <requestFocus/>
+                </Button>
+
+                <Button
+                    android:id="@+id/chipDirect"
+                    style="@style/Button.Default"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_rule_chip_tv"
+                    android:nextFocusUp="@id/chipDirect"
+                    android:nextFocusDown="@id/et_routing_content"
+                    android:paddingHorizontal="30dp"
+                    android:textSize="14sp"
+                    tools:text="Direct · 5" />
+
+                <Button
+                    android:id="@+id/chipBlocked"
+                    style="@style/Button.Default"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_rule_chip_tv"
+                    android:nextFocusRight="@+id/btnPaste"
+                    android:nextFocusUp="@id/chipBlocked"
+                    android:nextFocusDown="@id/et_routing_content"
+                    android:paddingHorizontal="30dp"
+                    android:textSize="14sp"
+                    tools:text="Blocked · 0" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/color_secondary"
+                android:textSize="13sp"
+                tools:text="Domains or IPs that go through the proxy · one per line or comma-separated" />
+
+            <FrameLayout
+                android:id="@+id/boxEditor"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/bg_dns_log_strip"
+                android:clickable="true"
+                android:padding="10dp">
+
+                <com.v2ray.ang.util.SafeAppCompatEditText
+                    android:id="@+id/et_routing_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:fontFamily="monospace"
+                    android:gravity="top|start"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:layoutDirection="ltr"
+                    android:nextFocusLeft="@id/et_routing_content"
+                    android:nextFocusRight="@+id/btnPaste"
+                    android:nextFocusUp="@id/chipProxy"
+                    android:nextFocusDown="@id/et_routing_content"
+                    android:paddingHorizontal="4dp"
+                    android:scrollbars="vertical"
+                    android:textColor="@color/text_primary"
+                    android:textDirection="ltr"
+                    android:textSize="14sp"
+                    tools:ignore="LabelFor" />
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="20dp"
+        android:alpha="0.3"
+        android:background="@color/color_secondary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="44dp"
+        android:layout_weight="0.42"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/btnPaste"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/chipBlocked"
+            android:nextFocusRight="@id/btnPaste"
+            android:nextFocusUp="@id/btnPaste"
+            android:nextFocusDown="@+id/btnClear"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:text="@string/routing_action_paste"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnClear"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnClear"
+            android:nextFocusUp="@id/btnPaste"
+            android:nextFocusDown="@+id/btnScanReplace"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:text="@string/routing_action_clear_tab"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnScanReplace"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnScanReplace"
+            android:nextFocusUp="@id/btnClear"
+            android:nextFocusDown="@+id/btnScanAppend"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:text="@string/routing_action_scan_replace"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnScanAppend"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnScanAppend"
+            android:nextFocusUp="@id/btnScanReplace"
+            android:nextFocusDown="@+id/btnIranDefaults"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:text="@string/routing_action_scan_append"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnIranDefaults"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnIranDefaults"
+            android:nextFocusUp="@id/btnScanAppend"
+            android:nextFocusDown="@+id/btnChinaDefaults"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvIranFlag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/routing_flag_iran"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvIranLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:duplicateParentState="true"
+                android:textColor="@color/colorText"
+                android:textSize="14sp"
+                tools:text="Iran Proxy rules" />
+
+            <ProgressBar
+                android:id="@+id/progressIran"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:indeterminateTint="@color/colorAccent"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnChinaDefaults"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnChinaDefaults"
+            android:nextFocusUp="@id/btnIranDefaults"
+            android:nextFocusDown="@+id/btnSave"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvChinaFlag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/routing_flag_china"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvChinaLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:duplicateParentState="true"
+                android:textColor="@color/colorText"
+                android:textSize="14sp"
+                tools:text="China Proxy rules" />
+
+            <ProgressBar
+                android:id="@+id/progressChina"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:indeterminateTint="@color/colorAccent"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_card_button_ripple_tv"
+            android:nextFocusLeft="@id/et_routing_content"
+            android:nextFocusRight="@id/btnSave"
+            android:nextFocusUp="@id/btnChinaDefaults"
+            android:nextFocusDown="@id/btnSave"
+            android:stateListAnimator="@null"
+            android:text="@string/routing_save_rules"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold">
+
+            <requestFocus />
+        </Button>
+    </LinearLayout>
+</LinearLayout>

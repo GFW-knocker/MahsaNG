@@ -614,6 +614,14 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:text="@string/ip_scanner_select_hint_tv"
+                        android:textColor="@color/color_secondary"
+                        android:textSize="12sp" />
+
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvResults"
                         android:layout_width="match_parent"
@@ -865,10 +873,25 @@
                 android:layout_weight="1" />
 
             <Button
+                android:id="@+id/btnCopySelected"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_card_button_gray_tv"
+                android:nextFocusRight="@id/btnCopySelected"
+                android:nextFocusUp="@id/btnClear"
+                android:nextFocusDown="@+id/btnScan"
+                android:stateListAnimator="@null"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/btnScan"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:background="@drawable/bg_card_button_ripple"
+                android:background="@drawable/bg_card_button_ripple_tv"
                 android:nextFocusRight="@id/btnScan"
                 android:nextFocusUp="@id/btnClear"
                 android:nextFocusDown="@id/btnScan"

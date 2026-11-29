@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="20dp"
+    tools:context=".feature.psiphon.PsiphonSettingsActivity"
+    tools:ignore="TooManyViews">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/title_GFW_psiphon_setting"
+        android:textColor="@color/colorText"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/colConnection"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintWidth_percent="0.26">
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/psiphon_section_connection" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
+
+            <LinearLayout
+                android:id="@+id/rowCountry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_row_focus"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
+                android:nextFocusLeft="@id/rowCountry"
+                android:nextFocusUp="@id/rowCountry"
+                android:nextFocusDown="@+id/rowProtocol"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_country"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spCountry"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:dropDownWidth="wrap_content"
+                    android:dropDownVerticalOffset="8dp"
+                    android:focusable="false"
+                    android:popupBackground="@drawable/bg_spinner_dropdown"
+                    android:spinnerMode="dropdown" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/color_secondary" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@color/psiphon_divider" />
+
+            <LinearLayout
+                android:id="@+id/rowProtocol"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_row_focus"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
+                android:nextFocusLeft="@id/rowProtocol"
+                android:nextFocusUp="@id/rowCountry"
+                android:nextFocusDown="@+id/rowAggressive"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_protocol"
+                    android:textColor="@color/colorText"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spProtocol"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:dropDownWidth="wrap_content"
+                    android:dropDownVerticalOffset="8dp"
+                    android:entries="@array/psiphon_protocol_list"
+                    android:focusable="false"
+                    android:popupBackground="@drawable/bg_spinner_dropdown"
+                    android:spinnerMode="dropdown" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/color_secondary" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@color/psiphon_divider" />
+
+            <LinearLayout
+                android:id="@+id/rowAggressive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_row_focus"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:nextFocusLeft="@id/rowAggressive"
+                android:nextFocusUp="@id/rowProtocol"
+                android:nextFocusDown="@+id/edtSocksPort"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_aggressive_mode"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swAggressive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:checked="true"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/psiphon_section_ports_network" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/bg_row_focus"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_socks_port"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/edtSocksPort"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_edit_field"
+                    android:fontFamily="monospace"
+                    android:gravity="end"
+                    android:hint="@string/psiphon_socks_port_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:nextFocusLeft="@id/edtSocksPort"
+                    android:nextFocusUp="@id/rowAggressive"
+                    android:nextFocusDown="@+id/edtHttpPort"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/color_secondary"
+                    android:textDirection="ltr"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@color/psiphon_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/bg_row_focus"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_http_port"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/edtHttpPort"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_edit_field"
+                    android:fontFamily="monospace"
+                    android:gravity="end"
+                    android:hint="@string/psiphon_http_port_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:nextFocusLeft="@id/edtHttpPort"
+                    android:nextFocusUp="@id/edtSocksPort"
+                    android:nextFocusDown="@+id/rowAllowLan"
+                    android:textColor="@color/colorText"
+                    android:textColorHint="@color/color_secondary"
+                    android:textDirection="ltr"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@color/psiphon_divider" />
+
+            <LinearLayout
+                android:id="@+id/rowAllowLan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_row_focus"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:nextFocusLeft="@+id/btnLanHelp"
+                android:nextFocusUp="@id/edtHttpPort"
+                android:nextFocusDown="@id/rowAllowLan"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/psiphon_allow_lan"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp" />
+
+                <ImageButton
+                    android:id="@+id/btnLanHelp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_row_focus"
+                    android:contentDescription="@string/psiphon_allow_lan_help"
+                    android:nextFocusLeft="@id/btnLanHelp"
+                    android:nextFocusRight="@id/rowAllowLan"
+                    android:nextFocusUp="@id/edtHttpPort"
+                    android:nextFocusDown="@id/btnLanHelp"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/color_secondary" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/swAllowLan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:checked="false"
+                    android:clickable="false"
+                    android:focusable="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/colCdn"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/footLayout"
+        app:layout_constraintStart_toEndOf="@id/colConnection"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_marginBottom="0dp"
+                android:text="@string/psiphon_section_cdn_fronting" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/psiphon_cdn_needs_protocol"
+                android:textColor="@color/color_secondary"
+                android:textStyle="bold"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cdnSection"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
+
+            <ScrollView
+                android:id="@+id/cdnScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="@string/psiphon_cdn_protocols"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:theme="@style/Theme.MaterialComponents.DayNight">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipTls"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:checkable="true"
+                                android:checked="true"
+                                android:nextFocusRight="@+id/chipHttp"
+                                android:nextFocusUp="@id/chipTls"
+                                android:nextFocusDown="@+id/swSkipCert"
+                                android:text="@string/psiphon_cdn_proto_tls"
+                                app:checkedIcon="@drawable/ic_check"
+                                app:checkedIconVisible="true"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipHttp"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:checkable="true"
+                                android:checked="true"
+                                android:nextFocusLeft="@id/chipTls"
+                                android:nextFocusRight="@+id/chipQuic"
+                                android:nextFocusUp="@id/chipHttp"
+                                android:nextFocusDown="@id/swSkipCert"
+                                android:text="@string/psiphon_cdn_proto_http"
+                                app:checkedIcon="@drawable/ic_check"
+                                app:checkedIconVisible="true"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipQuic"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:checkable="true"
+                                android:checked="true"
+                                android:nextFocusLeft="@id/chipHttp"
+                                android:nextFocusUp="@id/chipQuic"
+                                android:nextFocusDown="@id/swSkipCert"
+                                android:text="@string/psiphon_cdn_proto_quic"
+                                app:checkedIcon="@drawable/ic_check"
+                                app:checkedIconVisible="true"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:addStatesFromChildren="true"
+                        android:background="@drawable/bg_row_focus"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_skip_cert"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/swSkipCert"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:checked="true"
+                            android:nextFocusUp="@id/chipQuic"
+                            android:nextFocusDown="@+id/swBuiltin" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:addStatesFromChildren="true"
+                        android:background="@drawable/bg_row_focus"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_builtin_configs"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/swBuiltin"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:checked="true"
+                            android:nextFocusUp="@id/swSkipCert"
+                            android:nextFocusDown="@+id/rowCdnType" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:id="@+id/rowCdnType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_row_focus"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="44dp"
+                        android:nextFocusUp="@id/swBuiltin"
+                        android:nextFocusDown="@+id/btnCdnScanner"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_cdn_type"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <Spinner
+                            android:id="@+id/spCdnType"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:dropDownWidth="wrap_content"
+                            android:dropDownVerticalOffset="8dp"
+                            android:focusable="false"
+                            android:popupBackground="@drawable/bg_spinner_dropdown"
+                            android:spinnerMode="dropdown" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="4dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="@color/color_secondary" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvCdnIpsLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorText"
+                                android:textSize="14sp"
+                                tools:text="akamai CDN ip" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <Button
+                                android:id="@+id/btnCdnScanner"
+                                style="@style/Button"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_button_accent"
+                                android:minHeight="36dp"
+                                android:nextFocusUp="@id/rowCdnType"
+                                android:nextFocusDown="@+id/edtCdnIps"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="6dp"
+                                android:stateListAnimator="@null"
+                                android:text="@string/title_cdn_ip_scanner"
+                                android:textColor="@color/colorBlackText"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:addStatesFromChildren="true"
+                            android:background="@drawable/bg_row_focus"
+                            android:orientation="vertical"
+                            android:padding="3dp">
+
+                            <com.v2ray.ang.util.InnerScrollEditText
+                                android:id="@+id/edtCdnIps"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_result_card"
+                                android:fontFamily="monospace"
+                                android:gravity="top|start"
+                                android:hint="@string/psiphon_cdn_ips_hint"
+                                android:importantForAutofill="no"
+                                android:inputType="textMultiLine"
+                                android:maxLines="3"
+                                android:minLines="2"
+                                android:nextFocusUp="@id/btnCdnScanner"
+                                android:nextFocusDown="@+id/swNoSni"
+                                android:overScrollMode="always"
+                                android:padding="8dp"
+                                android:scrollbars="vertical"
+                                android:textColor="@color/colorText"
+                                android:textColorHint="@color/color_secondary"
+                                android:textDirection="ltr"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:addStatesFromChildren="true"
+                        android:background="@drawable/bg_row_focus"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_no_sni"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/swNoSni"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:checked="false"
+                            android:nextFocusUp="@id/edtCdnIps" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:addStatesFromChildren="true"
+                        android:background="@drawable/bg_row_focus"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="6dp">
+
+                        <TextView
+                            android:id="@+id/tvCdnSniLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_sni_server_name"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <EditText
+                            android:id="@+id/edtCdnSni"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_edit_field"
+                            android:fontFamily="monospace"
+                            android:gravity="end"
+                            android:hint="@string/psiphon_sni_hint"
+                            android:imeOptions="actionDone"
+                            android:importantForAutofill="no"
+                            android:inputType="textUri"
+                            android:maxLines="1"
+                            android:nextFocusUp="@id/swNoSni"
+                            android:nextFocusDown="@+id/rowTlsProfile"
+                            android:textColor="@color/colorText"
+                            android:textColorHint="@color/color_secondary"
+                            android:textDirection="ltr"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:background="@color/psiphon_divider" />
+
+                    <LinearLayout
+                        android:id="@+id/rowTlsProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_row_focus"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="44dp"
+                        android:nextFocusUp="@id/edtCdnSni"
+                        android:nextFocusDown="@id/rowTlsProfile"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/psiphon_tls_profile"
+                            android:textColor="@color/colorText"
+                            android:textSize="14sp" />
+
+                        <Spinner
+                            android:id="@+id/spTlsProfile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:dropDownWidth="wrap_content"
+                            android:dropDownVerticalOffset="8dp"
+                            android:focusable="false"
+                            android:popupBackground="@drawable/bg_spinner_dropdown"
+                            android:spinnerMode="dropdown" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="4dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="@color/color_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/snackbarHost"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="@id/colCdn"
+        app:layout_constraintEnd_toEndOf="@id/colCdn"
+        app:layout_constraintStart_toStartOf="@id/colConnection"
+        app:layout_constraintTop_toTopOf="@id/colConnection" />
+
+    <LinearLayout
+        android:id="@+id/footLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintWidth_percent="0.28">
+
+        <LinearLayout
+            android:id="@+id/btnCopyRaw"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusRight="@id/btnCopyRaw"
+            android:nextFocusUp="@id/btnCopyRaw"
+            android:nextFocusDown="@+id/btnCopyAes"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_chain"
+                app:tint="@color/colorText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:duplicateParentState="true"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/psiphon_tv_copy_raw"
+                android:textAllCaps="false"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCopyAes"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusRight="@id/btnCopyAes"
+            android:nextFocusUp="@id/btnCopyRaw"
+            android:nextFocusDown="@+id/btnAddRaw"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/colorText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:duplicateParentState="true"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/psiphon_tv_copy_aes"
+                android:textAllCaps="false"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAddRaw"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusRight="@id/btnAddRaw"
+            android:nextFocusUp="@id/btnCopyAes"
+            android:nextFocusDown="@+id/btnAddAes"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_add_white_24dp"
+                app:tint="@color/colorText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:duplicateParentState="true"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/psiphon_tv_add_raw"
+                android:textAllCaps="false"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAddAes"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_button_theme"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusRight="@id/btnAddAes"
+            android:nextFocusUp="@id/btnAddRaw"
+            android:nextFocusDown="@+id/btnSave"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_add_white_24dp"
+                app:tint="@color/colorText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:duplicateParentState="true"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/psiphon_tv_add_aes"
+                android:textAllCaps="false"
+                android:textColor="@color/colorText"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_card_button_ripple_tv"
+            android:nextFocusRight="@id/btnSave"
+            android:nextFocusUp="@id/btnAddAes"
+            android:nextFocusDown="@id/btnSave"
+            android:stateListAnimator="@null"
+            android:text="@string/psiphon_save_settings"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

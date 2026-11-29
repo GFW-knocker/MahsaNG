@@ -499,7 +499,7 @@
                 android:id="@+id/btnAction"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:background="@drawable/bg_card_button_ripple"
+                android:background="@drawable/bg_card_button_ripple_tv"
                 android:nextFocusRight="@id/btnAction"
                 android:nextFocusUp="@id/btnAddRange"
                 android:nextFocusDown="@id/btnAction"

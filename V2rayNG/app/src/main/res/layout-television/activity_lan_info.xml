@@ -401,7 +401,7 @@
                         style="@style/CustomIconButton"
                         android:minHeight="52dp"
                         android:paddingVertical="8dp"
-                        android:background="@drawable/bg_card_button_ripple">
+                        android:background="@drawable/bg_card_button_ripple_tv">
 
                         <ImageView
                             android:layout_width="24dp"

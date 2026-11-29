@@ -418,7 +418,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_card_button_ripple"
+                    android:background="@drawable/bg_card_button_ripple_tv"
                     android:elevation="0dp"
                     android:focusable="true"
                     android:minWidth="0dp"

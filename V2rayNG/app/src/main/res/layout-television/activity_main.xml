@@ -144,6 +144,109 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical">
 
+                    <!-- Config search: GONE until D-pad up from the list's first row (or a pull
+                         down at its top), then kept while it holds text; driven by
+                         setupConfigSearch() in MainActivity. It is outside the list's FrameLayout
+                         on purpose: that one slides away while switching subscription, and the
+                         search carries over to the next one. -->
+                    <FrameLayout
+                        android:id="@+id/config_search_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="8dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone">
+
+                        <!-- fixed height, pinned to the bottom: while the bar's height animates
+                             open or closed the box slides in from above instead of squeezing -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_gravity="bottom"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                        <!-- multi-select only: checks / unchecks every config in the list -->
+                        <CheckBox
+                            android:id="@+id/config_select_all"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:nextFocusDown="@+id/recycler_view"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:addStatesFromChildren="true"
+                            android:background="@drawable/bg_config_search"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="2dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_config_search"
+                                app:tint="@color/color_secondary" />
+
+                            <com.v2ray.ang.util.SafeAppCompatEditText
+                                android:id="@+id/config_search_edit"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:gravity="center_vertical"
+                                android:imeOptions="actionSearch|flagNoExtractUi"
+                                android:importantForAutofill="no"
+                                android:inputType="text"
+                                android:maxLines="1"
+                                android:nextFocusUp="@+id/report_flag_button"
+                                android:nextFocusDown="@+id/recycler_view"
+                                android:paddingLeft="8dp"
+                                android:paddingTop="0dp"
+                                android:paddingRight="4dp"
+                                android:paddingBottom="0dp"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/color_secondary"
+                                android:textSize="13sp"
+                                tools:ignore="LabelFor" />
+
+                            <!-- while a search is applied: how many configs it shows -->
+                            <TextView
+                                android:id="@+id/config_search_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="1"
+                                android:paddingLeft="4dp"
+                                android:paddingRight="6dp"
+                                android:textColor="@color/color_secondary"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+
+                            <ImageView
+                                android:id="@+id/config_search_clear"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/tv_focus_bg_transparent"
+                                android:clickable="true"
+                                android:contentDescription="@string/config_search_clear"
+                                android:focusable="true"
+                                android:nextFocusUp="@+id/report_flag_button"
+                                android:nextFocusDown="@+id/recycler_view"
+                                android:padding="9dp"
+                                android:src="@drawable/ic_close"
+                                android:visibility="gone"
+                                app:tint="@color/color_secondary" />
+                        </LinearLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
