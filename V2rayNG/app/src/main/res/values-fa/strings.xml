@@ -254,6 +254,9 @@
 
 
     <string name="import_subscription_success">اشتراک با موفقیت ذخیره شد</string>
+    <string name="import_confirm_title">از لینک وارد شود؟</string>
+    <string name="import_subscription_confirm">اشتراک «%1$s» از این آدرس اضافه شود؟\n%2$s\n\nسرورهای این اشتراک به فهرست شما اضافه می‌شوند. فقط اگر به این منبع اعتماد دارید ادامه دهید.</string>
+    <string name="import_config_confirm">این سرور به فهرست شما اضافه شود؟\n%1$s\n\nفقط اگر به این منبع اعتماد دارید ادامه دهید.</string>
     <string name="import_subscription_failure">ذخیره اشتراک ناموفق بود</string>
 
 
