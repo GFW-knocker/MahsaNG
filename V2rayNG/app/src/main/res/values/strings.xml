@@ -241,6 +241,9 @@
     <string name="connection_not_connected">Not connected</string>
 
     <string name="import_subscription_success">Subscription imported Successfully</string>
+    <string name="import_confirm_title">Import from link?</string>
+    <string name="import_subscription_confirm">Add the subscription "%1$s" from:\n%2$s\n\nServers from this subscription will be added to your list. Only continue if you trust this source.</string>
+    <string name="import_config_confirm">Add this server to your list?\n%1$s\n\nOnly continue if you trust this source.</string>
     <string name="import_subscription_failure">Import subscription failed</string>
     <string name="title_GFW_settings">GFW settings</string>
     <string name="title_GFW_update">update GFW parameters</string>
